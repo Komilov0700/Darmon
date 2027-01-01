@@ -1,0 +1,31 @@
+name: darmon
+services:
+  darmon:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"   # faqat serverning o'zidan ochiladi
+    volumes:
+      - darmon_data:/data                    # eslatma obunalari va kalitlari
+  # Faqat 80/443 portlar bo'sh serverda yoqiladi (install.sh o'zi aniqlaydi)
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [darmon]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  darmon_data:
+  caddy_data:
+  caddy_config:

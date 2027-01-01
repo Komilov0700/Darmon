@@ -1,0 +1,17 @@
+{
+  "name": "Darmon — retsept va analiz tahlili",
+  "short_name": "Darmon",
+  "description": "Shifokor yozgan retsept va analizlarni sodda, ilmiy asosda tushuntiradi.",
+  "lang": "uz",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#1f3c88",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

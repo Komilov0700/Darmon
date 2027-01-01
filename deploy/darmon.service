@@ -1,0 +1,23 @@
+# /etc/systemd/system/darmon.service  (Docker'siz variant)
+[Unit]
+Description=Darmon web ilova
+After=network.target
+
+[Service]
+Type=simple
+User=darmon
+WorkingDirectory=/opt/darmon
+EnvironmentFile=/opt/darmon/.env
+Environment=HOST=127.0.0.1 PORT=3000 NODE_ENV=production DATA_DIR=/var/lib/darmon
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+StateDirectory=darmon
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/darmon
+
+[Install]
+WantedBy=multi-user.target

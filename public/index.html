@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Darmon — retsept va analiz tahlili</title>
+<meta name="description" content="Darmon: shifokor yozgan retsept va analizlarni sodda, ilmiy asosda tushuntiradi. Qaysi dori asosiy, qaysi biri qo'shimcha, arzon analoglar va dori ichish jadvali.">
+<meta name="theme-color" content="#1f3c88">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Darmon">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0b1220);--ink:light-dark(#141b2d,#e9edf5);--mute:light-dark(#5a6379,#9aa6bd);
+--band:light-dark(#1f3c88,#15295f);--zone:light-dark(#eef2fa,#131d33);--line:light-dark(#d7dfee,#26324d);
+--acc:light-dark(#d4552e,#ff8a63);--gold:#e2a93b;--fer:light-dark(#0e8f92,#4fd6d2);
+--c1:light-dark(#2447a8,#8ea8ff);--c2:light-dark(#0e8f92,#4fd6d2);--c3:light-dark(#b86e00,#f5b04a);--c4:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+h2{font-size:clamp(22px,3vw,28px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:800}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:26px 0 0}
+header p{margin:10px 0 18px;max-width:68ch;opacity:.92}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.prof{background:var(--zone);border-radius:14px;margin-top:20px}
+.prof>summary{cursor:pointer;padding:12px 18px;min-height:48px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.people{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.people button{min-height:40px;padding:8px 14px;border-radius:99px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.people button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.people button.add{border-style:dashed}
+.who{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--zone);margin-inline-start:6px;vertical-align:1px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lng{position:relative;display:flex;align-items:center;flex:none;margin:0;color:#fff}.lng svg{position:absolute;left:11px;width:18px;height:18px;pointer-events:none}
+.lng select{appearance:none;-webkit-appearance:none;width:auto;min-height:44px;padding:8px 30px 8px 36px;border-radius:99px;border:1px solid #ffffff59;background:#ffffff1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}.lng option{color:#141b2d;background:#fff}
+.prof>summary b{font-family:Montserrat,sans-serif}
+.prof .in{padding:0 18px 18px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:20px 0;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--zone);border-radius:14px;padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;background:var(--band);color:#fff}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.big{background:var(--acc);font-size:18px;width:100%;margin-top:16px;min-height:54px}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop.on{border-color:var(--acc)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+.thumbs button{position:absolute;top:-6px;right:-6px;min-height:28px;width:28px;padding:0;border-radius:50%;background:var(--c4);font-size:14px}
+.legend div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.legend i{border-radius:6px}
+.legend b{display:block}
+.small{font-size:14px;color:var(--mute)}
+.warn{background:light-dark(#fff1ee,#2a1613);border-left:5px solid var(--acc);padding:14px 16px;border-radius:10px;margin:14px 0}
+.alarm{background:light-dark(#fde8e8,#2b1111);border-left:5px solid var(--c4);padding:14px 16px;border-radius:10px;margin:14px 0}
+.calm{background:light-dark(#e8f6f5,#0f2626);border-left:5px solid var(--c2);padding:16px 18px;border-radius:10px;margin:14px 0;font-size:17px}
+section{padding:22px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0 18px}
+.stats div{background:var(--zone);border-radius:12px;padding:14px}
+.stats b{font:800 34px Montserrat,sans-serif;display:block;line-height:1}
+.drug{border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;border-left-width:8px}
+.l1{border-left-color:var(--c1)}.l2{border-left-color:var(--c2)}.l3{border-left-color:var(--c3)}.l4{border-left-color:var(--c4)}
+.tag{display:inline-block;font-weight:600;font-size:13px;padding:3px 10px;border-radius:99px;color:light-dark(#fff,#0c1418);margin:6px 6px 0 0}
+.g1{background:var(--c1)}.g2{background:var(--c2)}.g3{background:var(--c3)}.g4{background:var(--c4)}.g0{background:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 22px;margin-top:10px}
+.grid2 p{margin:6px 0}
+.k{font-weight:600;color:var(--mute);font-size:14px;display:block}
+ul{padding-left:20px;margin:6px 0}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar span{display:block;height:100%}
+.msg{padding:12px 14px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+.msg.u{background:var(--bg);margin-left:15%}.msg.a{border:1px solid var(--line);margin-right:8%}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ref div{background:var(--bg);border-radius:12px;padding:14px}
+.ref b{display:block}
+.hist button{margin:4px 6px 4px 0}
+footer{background:var(--band);color:#fff;padding:22px 0;margin-top:30px;font-size:14px}
+.prog{font-size:15px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.6fr);gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:700px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab .v{font:800 22px Montserrat,sans-serif}
+.rng{position:relative;height:14px;border-radius:7px;background:var(--line);margin:8px 0 4px}
+.rng .ok{position:absolute;top:0;bottom:0;background:light-dark(#b7e4df,#1f4f4b);border-radius:7px}
+.rng .dot{position:absolute;top:-4px;width:6px;height:22px;border-radius:3px;margin-left:-3px}
+/* schedule */
+.day{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.day h2{margin:0;flex:1 1 220px}
+.next{background:var(--band);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.next b{font:800 clamp(22px,3vw,30px) Montserrat,sans-serif;display:block;margin-top:4px}
+.dose{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;border-left-width:6px}
+.dose .t{font:800 20px Montserrat,sans-serif}
+.dose.done{opacity:.7;border-left-color:var(--c2)}.dose.late{border-left-color:var(--acc)}.dose.wait{border-left-color:var(--line)}
+.dose button.ok{background:var(--c2);color:light-dark(#fff,#0c1418)}
+.course{padding:12px 0;border-bottom:1px solid var(--line)}
+.course .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.medform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;margin:12px 0}
+.check input{width:22px;height:22px}
+.imp{padding:10px 0;border-bottom:1px solid var(--line)}
+/* plan */
+.u1{background:var(--c1)}.u2{background:var(--c2)}.u3{background:var(--c3)}
+.prow{display:grid;grid-template-columns:36px minmax(0,1fr) 130px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.prow.over{opacity:.55}.prow.over .pn{background:var(--c4)}
+.pn{width:32px;height:32px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:800}
+.pin{margin:0}.pin input{padding:8px 10px}
+@media(max-width:600px){.prow{grid-template-columns:32px minmax(0,1fr)}.pin{grid-column:2}}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.tot div{background:var(--bg);border-radius:12px;padding:12px}.tot b{display:block;font:800 20px Montserrat,sans-serif}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.why>div{border-radius:12px;padding:12px 14px}
+.why .yes{background:light-dark(#eaf0ff,#141d33)}.why .no{background:light-dark(#fff4e5,#2a1e0e)}
+.ana{background:var(--zone);border-radius:12px;padding:12px 14px;margin:10px 0}
+/* app polish */
+.box{border-radius:18px;box-shadow:0 1px 2px light-dark(#1f3c8814,#0005),0 8px 24px light-dark(#1f3c880f,#0003)}
+nav a svg{width:22px;height:22px;flex:none}
+nav a{gap:8px}
+.drop{padding:22px 16px;border-radius:16px}
+.drop .ic{width:56px;height:56px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;margin:0 auto 10px}
+.drop .ic svg{width:28px;height:28px}
+details.fold{margin:14px 0}
+details.fold>summary{cursor:pointer;font:800 18px Montserrat,sans-serif;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:26px;line-height:1;color:var(--mute)}
+details.fold[open]>summary::after{content:"−"}
+details.fold.box>summary{margin:-4px 0}
+.addbtn{background:var(--acc)}
+@media(max-width:720px){
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ header{padding:18px 0 16px}header p{display:none}h1{font-size:26px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -4px 18px #0002}
+ nav a{flex:1 1 0;flex-direction:column;gap:2px;color:var(--mute);font-size:12px;padding:6px 4px;border-radius:12px;opacity:1;min-height:56px;justify-content:center}
+ nav a[aria-current=page]{background:var(--zone);color:var(--band)}
+ :root nav a[aria-current=page]{color:light-dark(#1f3c88,#a9bcff)}
+ .top{padding:14px 0;gap:14px}.box{padding:16px}
+ section{padding:16px 0}
+}
+@media(prefers-reduced-motion:no-preference){.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}}
+
+/* Darmon identity */
+header{background-color:var(--band);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.4'%3E%3Crect x='29' y='29' width='30' height='30'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l23 23M88 0L65 23M0 88l23-23M88 88L65 65M44 0v8M44 88v-8M0 44h8M88 44h-8'/%3E%3C/g%3E%3C/svg%3E");background-size:88px 88px}
+.orn{height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16' viewBox='0 0 44 16'%3E%3Cpath d='M0 8L11 0l11 8-11 8zM22 8L33 0l11 8-11 8z' fill='%23e2a93b'/%3E%3Ccircle cx='11' cy='8' r='3' fill='%231f3c88'/%3E%3Ccircle cx='33' cy='8' r='3' fill='%230e8f92'/%3E%3C/svg%3E") repeat-x center/44px 16px;margin-bottom:4px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:12px;box-shadow:0 4px 14px #0004}
+.brand b{display:block;font:800 clamp(28px,4.4vw,40px)/1 Montserrat,sans-serif;letter-spacing:.2px}
+.brand small{display:block;font-size:14px;opacity:.85;margin-top:4px}
+h2{color:light-dark(#1f3c88,#c8d4ff)}
+button.big{background:var(--acc);box-shadow:0 6px 18px light-dark(#d4552e40,#0006)}
+.drop .ic{background:var(--fer)}
+.drop{border-color:light-dark(#c9d3ea,#2c3a5a)}
+.calm{border-left-color:var(--gold)}
+.box{border-top:3px solid transparent;background-clip:padding-box}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.thumbs .pdf{width:84px;height:84px;border-radius:8px;display:grid;place-items:center;background:var(--band);color:#fff;font-weight:800}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw;box-shadow:0 8px 24px #0004}
+.foot{display:grid;gap:12px}.foot .acts{display:flex;gap:8px;flex-wrap:wrap}
+.foot button{background:#ffffff1f;color:#fff;border:1px solid #ffffff40}
+footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.4'%3E%3Crect x='29' y='29' width='30' height='30'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l23 23M88 0L65 23M0 88l23-23M88 88L65 65M44 0v8M44 88v-8M0 44h8M88 44h-8'/%3E%3C/g%3E%3C/svg%3E");background-size:88px 88px}
+footer a{color:#fff}
+
+#pushBox .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#pushBox p{margin:6px 0}
+/* jadval */
+.kids{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.kids button{flex:none}.kids button{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px 6px 7px;border-radius:99px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:17px;max-width:100%}.kids button span{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kids [aria-pressed=true]{color:#fff}.kids [aria-pressed=true] .av{background:#ffffff38!important}.kids .add{padding:6px 14px;border-style:dashed;color:var(--mute)}
+.av{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:800 16px Montserrat,sans-serif;flex:none}.bd{background:var(--c4);color:light-dark(#fff,#2a0b08);border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:15px;padding:0 6px}
+.nm{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}.now .nm{font-size:22px}.now .nm b{font-family:Montserrat,sans-serif;font-weight:800;color:var(--ink)}#impWho{justify-content:flex-start;font-weight:600;margin:8px 0}#lstWho{justify-content:flex-start;font-weight:600;font-size:18px;margin-bottom:8px}#lstWho:empty{display:none}
+.oth{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin-top:10px;background:var(--bg);color:var(--ink);border:2px solid var(--c4);border-radius:18px;padding:10px 14px}.oth b,.oth span span{display:block}.oth span span{font-weight:400}
+.chs button .av{vertical-align:middle;margin-inline-end:8px}
+.tab{height:40px;display:block;max-width:100%;margin:2px auto 4px}.chs.tq{grid-template-columns:repeat(3,minmax(0,1fr))}.chs.un{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.chs.un button{padding:6px 2px;font-size:15px;min-height:48px}.chs.tq button{font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;min-height:82px}.chs.tq [aria-pressed=true]{--go:#fff;--bg:#1f3c88;--mute:#fff}
+:root{--s0:light-dark(#fde8b8,#4a3a14);--s1:light-dark(#c9eeea,#0f4346);--s2:light-dark(#f8cfbd,#52291c);--go:light-dark(#0b7a7d,#4fd6d2);--goi:light-dark(#fff,#06262a)}
+.jd{max-width:620px;margin:0 auto;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.pg>div{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin-bottom:5px}.pg b{font:800 26px Montserrat,sans-serif}.pg i{display:block;height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:12px}.pg u{display:block;height:100%;border-radius:8px;background:var(--go)}
+@media(prefers-reduced-motion:no-preference){.pg u{animation:pg .4s ease-out}@keyframes pg{from{opacity:.4}}}
+.now{border-radius:24px;padding:14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);text-align:center}.now h2{font-size:clamp(23px,6.5vw,32px);margin:0;color:var(--ink);overflow-wrap:anywhere}.now p{margin:0}
+.now .tm{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;flex-wrap:wrap}.tm svg{width:34px;height:34px}.tm time{font:800 22px Montserrat,sans-serif}.push{display:grid;gap:8px}
+.kim{font-size:18px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.facts div{background:var(--bg);border-radius:14px;padding:10px 14px}.facts dt{font-size:15px;color:var(--mute)}.facts dd{margin:0;font-weight:600;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.izoh{font-size:17px}.stop{background:var(--bg);border:2px solid var(--c4);border-radius:14px;padding:10px 14px;margin:0;font-weight:600}.stop p{margin:0}
+.give{background:var(--go);color:var(--goi);font:800 25px Montserrat,sans-serif;min-height:72px;border-radius:20px;width:100%}
+.sub{display:flex;gap:8px;flex-wrap:wrap}.sub:empty{display:none}.sub button{flex:1;background:var(--bg)}
+.undo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 0}.soon{list-style:none;margin:0;padding:0;display:grid;gap:8px}.soon li{background:var(--bg);border-radius:14px;padding:10px 14px}
+.addb{width:100%;min-height:52px}.lst h2{margin:10px 0 4px}.jd .day{display:flex;align-items:center;gap:8px;margin:0 0 6px}.jd .day b{min-width:9em;text-align:center}.sum{font-size:20px;font-weight:600;margin:6px 0}
+.grp{margin:14px 0}.grp h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}.grp h3 svg{width:30px;height:30px}.grp ol{list-style:none;margin:0;padding:0}.grp li,.prn{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.it{flex:1;display:flex;align-items:center;gap:12px;background:none;color:var(--ink);text-align:start;padding:12px 2px;border-radius:8px;font-weight:400;line-height:1.35}
+.tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-weight:600;flex:none}.tick.on{background:var(--go);border-color:var(--go);color:var(--goi)}.tick.no{background:var(--line)}
+.li{flex:1;overflow-wrap:anywhere}.li>span:not(.who){display:block;color:var(--mute);font-size:15px}.rt{text-align:end;flex:none;font-size:14px;max-width:38%}.rt b,.rt span{display:block}.li>.lt,.lt{color:var(--c4)!important;font-weight:600}.ud{display:flex;gap:6px}.ok{background:var(--go);color:var(--goi)}.prn{padding:10px 0}
+.dim{position:fixed;inset:0;background:#0008;z-index:40;display:flex;align-items:flex-end;justify-content:center}.sh{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.sh h2{margin:0;outline:0;color:var(--ink)}.sh p{margin:0}.sh #wErr:empty{display:none}.sh .sec{min-height:50px}
+.sh input{min-height:56px;font-size:18px}.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chs.one{grid-template-columns:1fr}.chs button,.wt button{background:var(--zone);color:var(--ink);border:2px solid var(--line);min-height:54px}.chs [aria-pressed=true],.wt [aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.stp{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;text-align:center;gap:8px;font:800 25px Montserrat,sans-serif}.stp button{font-size:30px;min-height:68px}.wt{display:grid;grid-template-columns:1fr 142px;gap:8px}.wt input{padding:8px}.wt button{display:flex;align-items:center;gap:10px;text-align:start}.wt svg{width:32px;height:32px}.wt input:disabled{opacity:.4}
+@media(max-width:720px){body .orn{display:none}body header{padding:calc(8px + env(safe-area-inset-top)) 0 8px}body .brand{gap:8px}body .brand img{width:34px;height:34px;border-radius:9px}body .brand b{font-size:21px}body .brand small{display:none}body.jv main{padding:0 14px}body.jv .jd{padding-top:12px}
+}
+@media(min-width:721px){body.jv header p{display:none}}
+@media print{header,nav,.orn,.top,footer,.tools,.prof,#v-jadval,section.box,details.fold,.toast{display:none!important}
+ body{background:#fff;color:#000;padding:0}.drug,.box{break-inside:avoid;box-shadow:none}
+ #rxOut,#labOut{display:block!important} .w{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="hrow"><a class="brand" href="#jadval"><img src="/icons/logo.svg" alt="" width="48" height="48"><span><b>Darmon</b><small>Retsept va analiz tahlili</small></span></a><label class="lng" data-ai><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lng" aria-label="Til / Тил / Язык"><option value="lat">Lotin</option><option value="cyr">Кирилл</option><option value="ru">Русский</option></select></label></div>
+<p>Shifokor yozgan dorilar va analizlarni rasmga oling — har biri sodda, ilmiy asosda va xotirjam tushuntiriladi.</p>
+<nav aria-label="Bo'limlar"><a href="#jadval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Dori jadvali</span></a><a href="#retsept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Retsept</span></a><a href="#analiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>Analizlar</span></a></nav>
+</div></header>
+<div class="orn" aria-hidden="true"></div>
+
+<main class="w">
+<details class="prof" id="profBox">
+ <summary><b id="profWho">Bemor:</b> <span id="profSum" class="small">ma'lumot kiritilmagan — bosing</span></summary>
+ <div class="in">
+  <div class="people" id="people" role="group" aria-label="Oila a'zolari"></div>
+  <div class="row">
+   <div><label for="pIsm">Kim (ism yoki "Onam", "O'g'lim")</label><input id="pIsm" placeholder="Masalan: Onam"></div>
+   <div><label for="pJins">Jinsi</label><select id="pJins"><option value="">Tanlang</option><option value="ayol">Ayol</option><option value="erkak">Erkak</option></select></div>
+   <div><label for="age">Yoshi</label><input id="age" placeholder="yil yoki 8 oy"></div>
+   <div><label for="wt">Vazni, kg</label><input id="wt" inputmode="decimal" placeholder="bolalarga majburiy"></div>
+  </div>
+  <div id="pregWrap"><label for="preg">Homiladorlik / emizish</label>
+   <select id="preg"><option value="">Yo'q</option><option value="Homilador — 1-trimestr (1–13 hafta)">Homilador — 1-trimestr (1–13 hafta)</option><option value="Homilador — 2-trimestr (14–27 hafta)">Homilador — 2-trimestr (14–27 hafta)</option><option value="Homilador — 3-trimestr (28+ hafta)">Homilador — 3-trimestr (28+ hafta)</option><option value="Homiladorlik rejalashtirilmoqda">Homiladorlik rejalashtirilmoqda</option><option value="Emizmoqda">Emizmoqda</option><option value="Bilmayman / tekshirilmagan">Bilmayman / tekshirilmagan</option></select></div>
+  <label for="allergy">Allergiyasi (dori, ovqat)</label>
+  <input id="allergy" placeholder="Masalan: penitsillinga toshma chiqqan">
+  <label for="chronic">Surunkali kasalliklari</label>
+  <input id="chronic" placeholder="Masalan: qon bosimi, qandli diabet, prostata, gastrit, astma">
+  <label for="other">Doimiy ichadigan boshqa dorilar, vitaminlar</label>
+  <input id="other" placeholder="Masalan: Lizinopril 10 mg, Metformin 500 mg">
+  <div class="row" style="align-items:end">
+   <div></div>
+   <div style="text-align:end"><button type="button" class="sec" id="pDel">Bu odamni o'chirish</button></div>
+  </div>
+  <p class="small" id="pNote">Har bir oila a'zosi uchun alohida profil. Tahlil tanlangan odam uchun qilinadi.</p>
+ </div>
+</details>
+
+<!-- RETSEPT -->
+<div id="v-retsept" class="hide">
+<div class="top">
+ <div class="box">
+  <h2>Retsept</h2>
+  <div class="drop" id="rxDrop" tabindex="0" role="button" aria-label="Retsept rasmini yuklash">
+   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b>Retseptni rasmga oling yoki yuklang</b><br><span class="small">Rasm yoki PDF. Bosing yoki shu yerga tashlang. 6 tagacha fayl.</span>
+   <input type="file" id="rxFile" accept="image/*,application/pdf" multiple class="hide">
+  </div>
+  <div class="thumbs" id="rxThumbs"></div>
+  <label for="drugs">Yoki dorilarni yozing (nomi, dozasi, qanday ichish)</label>
+  <textarea id="drugs" placeholder="Masalan:&#10;Amoksiklav 875/125 mg — kuniga 2 mahal, 7 kun&#10;Arbidol 200 mg — kuniga 4 mahal&#10;Linex — 3 mahal"></textarea>
+  <label for="dx">Shifokor qo'ygan tashxis yoki shikoyat</label>
+  <input id="dx" placeholder="Masalan: tomoq og'rig'i, isitma 38.5, 3 kundan beri">
+  <label for="budget">Dorilarga ajratilgan pul, so'm (ixtiyoriy)</label>
+  <input id="budget" inputmode="numeric" placeholder="Masalan: 300 000">
+  <p class="small">Narxini bilsangiz, dori yoniga yozing (masalan: "Amoksiklav — 65 000"). Pul yetmasa, qaysi dorini birinchi olish kerakligi aytiladi.</p>
+  <label class="check"><input type="checkbox" id="rxCheck" checked> Ikki marta tekshirish — ikkinchi mutaxassis sifatida qayta ko'rib chiqadi (aniqroq, lekin 2 barobar uzoqroq)</label>
+  <button class="big" id="rxGo">Retseptni tahlil qilish</button>
+  <div class="prog" id="rxProg" aria-live="polite"></div>
+ </div>
+ <div>
+  <details class="box legend fold big-open">
+   <summary>Dorilar 4 darajaga bo'linadi</summary>
+   <div><i style="background:var(--c1)"></i><span><b>Asosiy</b>Kasallikning o'zini davolaydi. Xalqaro ko'rsatmalarda bor. O'zboshimchalik bilan to'xtatilmaydi.</span></div>
+   <div><i style="background:var(--c2)"></i><span><b>Yordamchi</b>Belgilarni yengillashtiradi (isitma, og'riq, yo'tal). Foydali, lekin kerak bo'lganda ichiladi.</span></div>
+   <div><i style="background:var(--c3)"></i><span><b>Shubhali — isboti kam</b>Jiddiy tadqiqotlarda foydasi isbotlanmagan. Ko'pincha "qo'shimcha" qilib yoziladi. Shifokordan nima uchun kerakligini so'rang.</span></div>
+   <div><i style="background:var(--c4)"></i><span><b>Keraksiz yoki xavfli</b>Takror modda, bu holatga mos emas, yoki homiladorlik/allergiya bilan xavfli. Shifokor bilan albatta gaplashing.</span></div>
+  </details>
+  <div class="warn"><b>Muhim:</b> bu vosita shifokorni almashtirmaydi. Antibiotik, gormon, qon bosimi, qand, qalqonsimon bez va qon suyultiruvchi dorilarni o'zingiz to'xtatmang.</div>
+  <div class="alarm"><b>Darhol 103:</b> nafas qisishi, yuz/lab shishishi, butun tanaga toshma, hushdan ketish, kuchli qon ketishi, homiladorlikda kuchli og'riq yoki qon kelishi, tushmaydigan 39.5°C+ isitma, tirishish.</div>
+  <div class="box hist"><h3>Oldingi retseptlar</h3><div id="rxHist" class="small">Hali yo'q.</div></div>
+ </div>
+</div>
+<div id="rxOut"></div>
+<details class="fold box">
+ <summary>Ko'p yoziladigan, lekin isboti kam dorilar</summary>
+ <p class="small">Dalillarga asoslangan tibbiyot (Cochrane, JSST, Yevropa/AQSh ko'rsatmalari) bo'yicha. Bu dorilar "zahar" degani emas — ko'pincha foydasi isbotlanmagan va pul sarfi.</p>
+ <div class="ref" id="ref"></div>
+</details>
+<details class="fold box">
+ <summary>Retseptda "qo'shimcha sotish" belgilari</summary>
+ <div class="ref" id="signs"></div>
+</details>
+</div>
+
+<!-- ANALIZ -->
+<div id="v-analiz" class="hide">
+<div class="top">
+ <div class="box">
+  <h2>Analiz natijalari</h2>
+  <div class="drop" id="labDrop" tabindex="0" role="button" aria-label="Analiz rasmini yuklash">
+   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b>Analiz varag'ini rasmga oling yoki yuklang</b><br><span class="small">Qon, siydik, gormon, bioximiya, koagulogramma, UZI xulosasi, homiladorlik skriningi. Rasm yoki PDF, 6 tagacha fayl.</span>
+   <input type="file" id="labFile" accept="image/*,application/pdf" multiple class="hide">
+  </div>
+  <div class="thumbs" id="labThumbs"></div>
+  <label for="labTxt">Yoki natijalarni yozing</label>
+  <textarea id="labTxt" placeholder="Masalan:&#10;Gemoglobin 98 g/l (me'yor 120–150)&#10;Ferritin 8 ng/ml&#10;TTG 3.8 mIU/l"></textarea>
+  <div class="row">
+   <div><label for="labDate">Analiz sanasi</label><input id="labDate" type="date"></div>
+   <div><label for="labWhy">Nima uchun topshirilgan</label><input id="labWhy" placeholder="Masalan: holsizlik, rejali tekshiruv"></div>
+  </div>
+  <label class="check"><input type="checkbox" id="labRx" checked> Oxirgi retsept bilan solishtirish (dorilar analizga mosmi)</label>
+  <button class="big" id="labGo">Analizni tahlil qilish</button>
+  <div class="prog" id="labProg" aria-live="polite"></div>
+ </div>
+ <div>
+  <details class="box legend fold big-open">
+   <summary>Ko'rsatkichlar qanday belgilanadi</summary>
+   <div><i style="background:var(--c2)"></i><span><b>Me'yorda</b>Xavotirga o'rin yo'q.</span></div>
+   <div><i style="background:var(--c3)"></i><span><b>Chegarada yoki biroz chetda</b>Ko'pincha xavfsiz. Kuzatish yoki takroriy analiz kerak bo'lishi mumkin.</span></div>
+   <div><i style="background:var(--c1)"></i><span><b>Shifokorga ko'rsatish kerak</b>Me'yordan aniq farq bor — keyingi qabulda muhokama qiling.</span></div>
+   <div><i style="background:var(--c4)"></i><span><b>Tez orada shifokor</b>Jiddiy farq. Kechiktirmasdan shifokorga murojaat qiling.</span></div>
+  </details>
+  <div class="warn"><b>Bilish foydali:</b> har bir laboratoriyaning me'yori biroz farq qiladi — varaqdagi me'yor asosiy. Homiladorlikda ko'p ko'rsatkichlar (gemoglobin, TTG, leykotsit, ishqoriy fosfataza) boshqacha bo'ladi — bu hisobga olinadi.</div>
+  <div class="box hist"><h3>Oldingi analizlar</h3><div id="labHist" class="small">Hali yo'q.</div></div>
+ </div>
+</div>
+<div id="labOut"></div>
+</div>
+
+<!-- JADVAL -->
+<div id="v-jadval">
+<section class="jd">
+ <div id="kids" class="kids" role="group" aria-label="Kimga"></div>
+ <div id="nowBox"></div>
+ <button type="button" class="sec addb" data-j="add">+ Dori qo'shish</button>
+ <div class="lst">
+  <h2>Dorilar ro'yxati</h2><p id="lstWho" class="nm"></p>
+  <div class="day"><button class="sec" id="dPrev" aria-label="Oldingi kun">‹</button><b id="dTitle">Bugun</b><button class="sec" id="dNext" aria-label="Keyingi kun">›</button><button class="sec" id="dToday">Bugun</button></div>
+  <div id="doses"></div>
+  <div id="prnBox"></div>
+ </div>
+ <div class="box" id="pushBox"><h3>Telefonga eslatma</h3><p id="pushTxt"></p><p class="stop hide" id="pushErr" role="alert"></p><div class="acts"><button type="button" id="pushOn">Eslatmani yoqish</button><button type="button" class="sec" id="pushTest">Sinab ko'rish</button><button type="button" class="sec" id="pushOff">O'chirib qo'yish</button></div></div>
+ <div class="box" id="calBox"><h3>Telefonga eslatma</h3><p class="small">Bosing — fayl ochilganda telefon kalendari har bir ichish vaqtida eslatadi. Jadval o'zgarsa, qayta qo'shing.</p><button type="button" id="icsBtn">Telefon kalendariga eslatma qo'shish</button></div>
+ <details class="fold box" id="crsBox"><summary>Hamma dorilar va kurslar</summary>
+  <div id="courses" class="small"></div>
+  <details class="fold" id="formBox"><summary id="formTitle">Batafsil kiritish</summary>
+  <form id="medForm">
+   <div class="medform">
+    <div><label for="mWho">Kim uchun</label><select id="mWho"></select></div>
+    <div><label for="mName">Dori nomi</label><input id="mName" required placeholder="Amoksiklav"></div>
+    <div><label for="mDose">Dozasi</label><input id="mDose" placeholder="1 tabletka"></div>
+    <div><label for="mTimes">Ichish vaqtlari</label><input id="mTimes" placeholder="08:00, 20:00"></div>
+    <div><label for="mFood">Ovqat bilan</label><select id="mFood"><option value="">Ko'rsatilmagan</option><option value="Farqi yo'q">Farqi yo'q</option><option value="Ovqatdan oldin">Ovqatdan oldin</option><option value="Ovqat paytida">Ovqat paytida</option><option value="Ovqatdan keyin">Ovqatdan keyin</option><option value="Och qoringa">Och qoringa</option></select></div>
+    <div><label for="mStart">Boshlanish sanasi</label><input id="mStart" type="date"></div>
+    <div><label for="mDays">Necha kun</label><input id="mDays" inputmode="numeric" placeholder="bo'sh = doimiy"></div>
+   </div>
+   <label class="check"><input type="checkbox" id="mPrn"> Faqat kerak bo'lganda (isitma, og'riq)</label>
+   <div id="prnMax"><label for="mMax">Sutkada ko'pi bilan necha marta</label><input id="mMax" inputmode="numeric" placeholder="masalan 4"></div>
+   <label for="mNote">Izoh</label><input id="mNote" placeholder="Masalan: suv bilan, sutsiz">
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="submit" id="mSave">Saqlash</button><button type="button" class="sec hide" id="mCancel">Bekor qilish</button></div>
+   <p class="small" id="mMsg" aria-live="polite"></p>
+  </form>
+  </details>
+ </details>
+ <p class="small" id="syncNote"></p>
+</section>
+</div>
+</main>
+
+<footer><div class="w foot">
+ <div class="acts"><button type="button" id="bkOut">Zaxira nusxa olish</button><button type="button" id="bkIn">Zaxiradan tiklash</button><button type="button" id="instBtn" class="hide">Telefonga o'rnatish</button><input type="file" id="bkFile" accept="application/json,.json" class="hide"></div>
+ <p id="iosHint" class="hide">iPhone'da: Safari → Ulashish → «Bosh ekranga qo'shish».</p>
+ <p>Ma'lumotlaringiz serverda saqlanmaydi: profil va jadval faqat shu qurilmada turadi. Tahlil uchun rasm va matn Anthropic Claude'ga yuboriladi.</p>
+ <p id="pushPriv">Eslatma yoqilsa, serverda faqat ichish soatlari va qurilmaning eslatma manzili saqlanadi. Dori nomlari yuborilmaydi.</p>
+ <p>Tahlil sun'iy intellekt tomonidan tayyorlanadi va xato bo'lishi mumkin. Yakuniy qaror — shifokor bilan. Shoshilinch holatda: 103.</p>
+ <p><b>Darmon</b> — dard-u darmon.</p>
+</div></footer>
+<div id="mod" class="dim hide"><div id="modIn" class="sh" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast hide" role="status" aria-live="polite"></div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

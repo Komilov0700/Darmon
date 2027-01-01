@@ -1,0 +1,10 @@
+{$DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy darmon:3000 {
+		flush_interval -1
+		header_up X-Real-IP {remote_host}
+	}
+}
